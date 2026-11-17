@@ -7,7 +7,9 @@ import json
 def main():
   storage.init_csv(config.TEAM, config.SEASON)
 
-  print(json.dumps(nhl.next_game(config.TEAM), indent=2))
+  game = nhl.next_game(config.TEAM)
+
+  print(nhl.print_game(game))
 
   return
 
