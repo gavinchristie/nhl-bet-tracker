@@ -3,6 +3,8 @@ import requests
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
+import json
+
 BASE = "https://api-web.nhle.com/v1"
 
 def get_reg_schedule(team="MTL"):
@@ -40,8 +42,45 @@ def next_game(team="MTL"):
 def print_prev_game(game):
   awayTeam = print_team(game["awayTeam"])
   homeTeam = print_team(game["homeTeam"])
+  goals = get_goals(game["id"])
+  lastPeriodType = "" if game["gameOutcome"]["lastPeriodType"] == "REG" else f"({game["gameOutcome"]["lastPeriodType"]})"
 
-  return f"{awayTeam} @ {homeTeam}: {game["awayTeam"]["score"]}-{game["homeTeam"]["score"]}"
+  ret_str = f"{awayTeam} @ {homeTeam}: {game["awayTeam"]["score"]}-{game["homeTeam"]["score"]} \n"
+  for g in goals:
+    ret_str += f"{print_goal(g)}\n"
+
+  return ret_str
+
+
+def print_goal(g):
+  strength = "" if g["strength"] == "ev" else f" ({g["strength"].upper()})"
+  ret_str = f"{g["teamAbbrev"]["default"]}{strength}: {g["firstName"]["default"]} {g["lastName"]["default"]} ({g["goalsToDate"]})"
+  last_a = len(g["assists"]) - 1
+  if last_a > -1:
+    ret_str += "\n\t"
+    for i, a in enumerate(g["assists"]):
+      has_next = i < last_a
+      ret_str += f"{print_assists(a)}"
+      if has_next:
+        ret_str += ", "
+
+  return ret_str
+
+
+def print_assists(a):
+  return f"{a["firstName"]["default"]} {a["lastName"]["default"]} ({a["assistsToDate"]})"
+
+
+def get_goals(game_id):
+  r = requests.get(f"{BASE}/gamecenter/{game_id}/landing", timeout=10)
+  r.raise_for_status()
+  d = r.json()
+  goals = []
+  for period in d.get("summary", {}).get("scoring", []):
+    for goal in period.get("goals", []):
+      goals.append(goal)
+
+  return goals
 
 
 def print_next_game(game):
