@@ -2,14 +2,13 @@ from habs import config
 from habs import storage
 from habs import nhl
 
-import json
 
 def main():
   storage.init_csv(config.TEAM, config.SEASON)
 
-  game = nhl.next_game(config.TEAM)
+  game = nhl.last_game(config.TEAM)
 
-  print(nhl.print_game(game))
+  print(nhl.print_prev_game(game))
 
   return
 
