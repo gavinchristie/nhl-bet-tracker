@@ -1,0 +1,8 @@
+import os
+from dotenv import load_dotenv
+
+load_dotenv()
+
+ODDS_API_KEY = os.environ["ODDS_API_KEY"] # raises KeyError if missing
+TEAM = os.environ["TEAM"]
+SEASON = os.environ["SEASON"]
