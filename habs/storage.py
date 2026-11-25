@@ -1,6 +1,9 @@
 from pathlib import Path
+import csv
 
 _path = None
+
+FIELDS = ["game_id", "date", "away", "home", "away_odds", "home_odds", "away_score", "home_score", "result"]
 
 def init_csv(team, season):
   global _path
@@ -8,4 +11,18 @@ def init_csv(team, season):
   _path.parent.mkdir(parents=True, exist_ok=True)
   if not _path.exists():
     with open(_path, "a") as f:
-      f.write("odds,score,win/lose")
+      f.write("game_id,date,away,home,away_odds,home_odds,away_score,home_score,result")
+
+
+def load_rows():
+  if not _path.exists():
+    return {}
+  with open(_path,newline="") as f:
+    return {row["game_id"]: row for row in csv.DictReader(f)}
+
+
+def save_rows(rows):
+  with open(_path, "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=FIELDS)
+    w.writeheader()
+    w.writerows(rows.values())
