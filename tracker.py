@@ -1,6 +1,7 @@
 from habs import config
-from habs import storage
 from habs import nhl
+from habs import notify
+from habs import storage
 
 
 def main():
@@ -11,6 +12,8 @@ def main():
 
   print(nhl.print_prev_game(game))
   print(nhl.print_next_game(next_game))
+
+  notify.notify_discord(nhl.print_next_game(next_game))
 
   return
 
