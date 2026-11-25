@@ -38,14 +38,18 @@ def next_game(team="MTL"):
   upcoming = get_future_games(team)  
   return min(upcoming, key=lambda g: g["startTimeUTC"], default=None)
 
-
-def print_prev_game(game):
+def print_prev_game_wo_goals(game):
   awayTeam = print_team(game["awayTeam"])
   homeTeam = print_team(game["homeTeam"])
-  goals = get_goals(game["id"])
-  lastPeriodType = "" if game["gameOutcome"]["lastPeriodType"] == "REG" else f"({game["gameOutcome"]["lastPeriodType"]})"
+  lastPeriodType = "" if game["gameOutcome"]["lastPeriodType"] == "REG" else f" ({game["gameOutcome"]["lastPeriodType"]})"
 
-  ret_str = f"{awayTeam} @ {homeTeam}: {game["awayTeam"]["score"]}-{game["homeTeam"]["score"]} \n"
+  return f"{awayTeam} @ {homeTeam}: {game["awayTeam"]["score"]}-{game["homeTeam"]["score"]}{lastPeriodType}"
+
+
+def print_prev_game(game):
+  ret_str = print_prev_game_wo_goals(game) + "\n"
+  goals = get_goals(game["id"])
+
   for g in goals:
     ret_str += f"{print_goal(g)}\n"
 
@@ -103,3 +107,10 @@ def print_time(utc, place):
   local = dt.astimezone(ZoneInfo(place))
 
   return local.strftime("%Y-%m-%d %H:%M")
+
+
+def determine_result(awayTeam, homeTeam):
+  winner = awayTeam["abbrev"] if awayTeam["score"] > homeTeam["score"] else homeTeam["abbrev"]
+
+  return "W" if winner == config.TEAM else "L"
+

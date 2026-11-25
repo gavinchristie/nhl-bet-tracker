@@ -22,7 +22,9 @@ def load_rows():
 
 
 def save_rows(rows):
+  ordered = sorted(rows.values(), key=lambda r: r["date"])
+
   with open(_path, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=FIELDS)
     w.writeheader()
-    w.writerows(rows.values())
+    w.writerows(ordered)
