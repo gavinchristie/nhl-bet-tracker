@@ -1,3 +1,5 @@
+import unicodedata
+
 from . import config
 import requests
 from datetime import datetime
@@ -95,6 +97,10 @@ def print_next_game(game):
   return f"{awayTeam} @ {homeTeam}, {time}"
 
 
+def print_common_name(team):
+  return f"{team["placeName"]["default"]} {team["commonName"]["default"]}"
+
+
 def print_team(team):
   if (team["commonName"]["default"] == "Canadiens"):
     return f"{team["commonName"]["default"]} {team["placeNameWithPreposition"]["fr"]}"
@@ -114,3 +120,6 @@ def determine_result(awayTeam, homeTeam):
 
   return "W" if winner == config.TEAM else "L"
 
+
+def compare_team_names(a, b):
+  return unicodedata.normalize("NFKD", a).encode("ascii", "ignore").decode().lower() == unicodedata.normalize("NFKD", b).encode("ascii", "ignore").decode().lower()
