@@ -9,6 +9,12 @@ import json
 
 BASE = "https://api-web.nhle.com/v1"
 
+def get_game_state(game_id):
+  r = requests.get(f"{BASE}/gamecenter/{game_id}/landing", timeout=10)
+  r.raise_for_status()
+  return r.json
+
+
 def get_reg_schedule(team="MTL"):
   team.upper()
   r = requests.get(f"{BASE}/club-schedule-season/{team}/now", timeout=10)
@@ -97,6 +103,13 @@ def print_next_game(game):
   return f"{awayTeam} @ {homeTeam}, {time}"
 
 
+def get_common_name(game, team):
+  if game["awayTeam"]["abbrev"] == team:
+    return print_common_name(game["awayTeam"])
+  else:
+    return print_common_name(game["homeTeam"])
+    
+
 def print_common_name(team):
   return f"{team["placeName"]["default"]} {team["commonName"]["default"]}"
 
@@ -121,5 +134,13 @@ def determine_result(awayTeam, homeTeam):
   return "W" if winner == config.TEAM else "L"
 
 
+def determine_if_team(team):
+  return True if team["abbrev"] == config.TEAM else False
+
+
 def compare_team_names(a, b):
   return unicodedata.normalize("NFKD", a).encode("ascii", "ignore").decode().lower() == unicodedata.normalize("NFKD", b).encode("ascii", "ignore").decode().lower()
+
+
+def profit(stake, odds, result):
+  return stake * (odds - 1) if result == 'W' else -stake

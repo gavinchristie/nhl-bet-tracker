@@ -34,6 +34,12 @@ def get_odds(team="Montreal Canadiens"):
         if b["key"] == config.BOOKMAKERS:
           for m in b["markets"]:
             if m["key"] == MARKETS:
-              return {o["name"]: o["price"] for o in m["outcomes"]}
+              stuff = {"home": 1, "away": 1}
+              for o in m["outcomes"]:
+                if g["home_team"] == o["name"]:
+                  stuff["home"] = o["price"]
+                else:
+                  stuff["away"] = o["price"]
+              return stuff
 
   return None
