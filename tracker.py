@@ -22,7 +22,7 @@ def main():
   team_name = nhl.get_common_name(next_game, config.TEAM)
 
   # check if the next game is today
-  if next_game["gameDate"] == date.today.isoformat():
+  if next_game["gameDate"] == date.today().isoformat():
     notify.notify_discord(f"HABS GAME TONIGHT!!!\n\n{nhl.print_next_game(next_game)}")
 
     game_id = next_game["id"]
