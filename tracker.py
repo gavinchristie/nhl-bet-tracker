@@ -8,9 +8,12 @@ from habs import odds
 import time
 from datetime import date
 from datetime import datetime
+from zoneinfo import ZoneInfo
 
 import logging
 logger = logging.getLogger(__name__)
+
+# 2026020379,2026-11-30T21:30:00Z,MTL,UTA,1.77,2.12,,,
 
 def main():
   # setup, runs everytime
@@ -28,8 +31,9 @@ def main():
     game_id = next_game["id"]
 
     # wait until 1 hour before game start
-    start = datetime.fromisoformat(next_game["startTimeUTC"]).timestamp()
-    wait = start - 3600 - time.time()
+    dt = datetime.fromisoformat(next_game["startTimeUTC"].replace("Z", "+00:00"))
+    local = dt.astimezone(ZoneInfo(config.TIMEZONE)).timestamp()
+    wait = local - 3600 - time.time()
 
     if wait > 0:
       time.sleep(wait)
@@ -52,9 +56,10 @@ def main():
 
     storage.save_rows(stored_games)
 
-    end = datetime.fromisoformat(g["startTimeUTC"]).timestamp() + (4 *3600)
+    dt = datetime.fromisoformat(next_game["startTimeUTC"].replace("Z", "+00:00"))
+    end = dt.astimezone(ZoneInfo(config.TIMEZONE)).timestamp() + (5 * 3600)
     if end - time.time() > 0:
-      time.sleep(3600 * 4)
+      time.sleep(3600 * 5)
 
     game_done = False
     game_data
