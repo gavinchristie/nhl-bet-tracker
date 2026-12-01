@@ -28,7 +28,7 @@ def main():
     game_id = next_game["id"]
 
     # wait until 1 hour before game start
-    start = datetime.fromisoformat(g["startTimeUTC"]).timestamp()
+    start = datetime.fromisoformat(next_game["startTimeUTC"]).timestamp()
     wait = start - 3600 - time.time()
 
     if wait > 0:
