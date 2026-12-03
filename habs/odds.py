@@ -2,7 +2,7 @@ from . import config
 from . import nhl
 import requests
 
-BASE_URL = "https://api.the-odds-api.com/v4/sports/"
+BASE_URL = "https://api.the-odds-api.com/v4/sports"
 SPORT = "icehockey_nhl"
 ENDPOINT = "odds"
 MARKETS = "h2h" # Head to head odds
