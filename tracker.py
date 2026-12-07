@@ -62,7 +62,7 @@ def main():
       time.sleep(3600 * 5)
 
     game_done = False
-    game_data
+    game_data = {}
     sleep_time = 0
 
     # check if game is done, if not wait 1/2 hour for up to 4 hours
