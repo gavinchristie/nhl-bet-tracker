@@ -33,7 +33,7 @@ def main():
     # wait until 1 hour before game start
     dt = datetime.fromisoformat(next_game["startTimeUTC"].replace("Z", "+00:00"))
     local = dt.astimezone(ZoneInfo(config.TIMEZONE)).timestamp()
-    wait = local - 3600 - time.time()
+    wait = local - (60 * 15) - time.time() # Check 15 minutes before game start
 
     if wait > 0:
       time.sleep(wait)
@@ -54,12 +54,14 @@ def main():
       "result": "",
     }
 
+    notify.notify_discord(f"{nhl.print_team(next_game["awayTeam"])} ({game_odds["away"]}) @ {nhl.print_team(next_game["homeTeam"])} ({game_odds["home"]}) Starting Soon")
+
     storage.save_rows(stored_games)
 
     dt = datetime.fromisoformat(next_game["startTimeUTC"].replace("Z", "+00:00"))
     end = dt.astimezone(ZoneInfo(config.TIMEZONE)).timestamp() + (5 * 3600)
     if end - time.time() > 0:
-      time.sleep(3600 * 5)
+      time.sleep(3600 * 4)
 
     game_done = False
     game_data = {}
