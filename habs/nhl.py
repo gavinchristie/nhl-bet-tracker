@@ -12,7 +12,7 @@ BASE = "https://api-web.nhle.com/v1"
 def get_game_state(game_id):
   r = requests.get(f"{BASE}/gamecenter/{game_id}/landing", timeout=10)
   r.raise_for_status()
-  return r.json
+  return r.json()
 
 
 def get_reg_schedule(team="MTL"):
