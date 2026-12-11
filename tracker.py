@@ -68,11 +68,12 @@ def main():
     sleep_time = 0
 
     # check if game is done, if not wait 1/2 hour for up to 4 hours
-    while not game_done and sleep_time < (3600 * 4):
+    while sleep_time < (3600 * 4):
       game_data = nhl.get_game_state(game_id)
-      if not game_data["gameState"] in ("FINAL", "OFF"):
-        sleep_time += 1800
-        time.sleep(1800)
+      if game_data["gameState"] in ("FINAL", "OFF"):
+        break
+      sleep_time += 1800
+      time.sleep(1800)
 
     # store the final results of the game and send notify to discord
     stored_games = storage.load_rows()
