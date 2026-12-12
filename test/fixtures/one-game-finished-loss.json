@@ -1,0 +1,113 @@
+{
+    "id": 2026020045,
+    "season": 20262027,
+    "gameType": 2,
+    "gameDate": "2026-10-06",
+    "venue": {
+        "default": "Centre Bell"
+    },
+    "neutralSite": false,
+    "startTimeUTC": "2026-10-06T23:00:00Z",
+    "easternUTCOffset": "-04:00",
+    "venueUTCOffset": "-04:00",
+    "venueTimezone": "America/Montreal",
+    "gameState": "OFF",
+    "gameScheduleState": "OK",
+    "tvBroadcasts": [
+        {
+            "id": 131,
+            "market": "H",
+            "countryCode": "CA",
+            "network": "TSN2",
+            "sequenceNumber": 112
+        },
+        {
+            "id": 33,
+            "market": "H",
+            "countryCode": "CA",
+            "network": "RDS",
+            "sequenceNumber": 145
+        },
+        {
+            "id": 754,
+            "market": "A",
+            "countryCode": "US",
+            "network": "HHN",
+            "sequenceNumber": 207
+        },
+        {
+            "id": 646,
+            "market": "A",
+            "countryCode": "US",
+            "network": "CARNHL",
+            "sequenceNumber": 434
+        }
+    ],
+    "awayTeam": {
+        "id": 12,
+        "commonName": {
+            "default": "Hurricanes"
+        },
+        "placeName": {
+            "default": "Carolina",
+            "fr": "Caroline"
+        },
+        "placeNameWithPreposition": {
+            "default": "Carolina",
+            "fr": "de la Caroline"
+        },
+        "abbrev": "CAR",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CAR_dark.svg",
+        "awaySplitSquad": false,
+        "score": 6
+    },
+    "homeTeam": {
+        "id": 8,
+        "commonName": {
+            "default": "Canadiens"
+        },
+        "placeName": {
+            "default": "Montréal"
+        },
+        "placeNameWithPreposition": {
+            "default": "Montréal",
+            "fr": "de Montréal"
+        },
+        "abbrev": "MTL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+        "homeSplitSquad": false,
+        "score": 4
+    },
+    "periodDescriptor": {
+        "number": 3,
+        "periodType": "REG",
+        "maxRegulationPeriods": 3
+    },
+    "gameOutcome": {
+        "lastPeriodType": "REG"
+    },
+    "winningGoalie": {
+        "playerId": 8483548,
+        "firstInitial": {
+            "default": "B."
+        },
+        "lastName": {
+            "default": "Bussi"
+        }
+    },
+    "winningGoalScorer": {
+        "playerId": 8475791,
+        "firstInitial": {
+            "default": "T."
+        },
+        "lastName": {
+            "default": "Hall"
+        }
+    },
+    "threeMinRecap": "/video/car-at-mtl-recap-6406391553112",
+    "condensedGame": "/video/car-at-mtl-condensed-game-6406392435112",
+    "condensedGameFr": "/fr/video/match-condense-hurricanes-canadiens-06-10-2026-6406391789112",
+    "gameCenterLink": "/gamecenter/car-vs-mtl/2026/10/06/2026020045"
+}

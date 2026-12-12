@@ -1,0 +1,112 @@
+{
+    "id": 2026020500,
+    "season": 20262027,
+    "gameType": 2,
+    "gameDate": "2026-12-10",
+    "venue": {
+        "default": "Centre Bell"
+    },
+    "neutralSite": false,
+    "startTimeUTC": "2026-12-11T00:00:00Z",
+    "easternUTCOffset": "-05:00",
+    "venueUTCOffset": "-05:00",
+    "venueTimezone": "America/Montreal",
+    "gameState": "OFF",
+    "gameScheduleState": "OK",
+    "tvBroadcasts": [
+        {
+            "id": 131,
+            "market": "H",
+            "countryCode": "CA",
+            "network": "TSN2",
+            "sequenceNumber": 112
+        },
+        {
+            "id": 33,
+            "market": "H",
+            "countryCode": "CA",
+            "network": "RDS",
+            "sequenceNumber": 145
+        },
+        {
+            "id": 786,
+            "market": "A",
+            "countryCode": "US",
+            "network": "FOXLA+",
+            "sequenceNumber": 206
+        },
+        {
+            "id": 652,
+            "market": "A",
+            "countryCode": "US",
+            "network": "Prime Video",
+            "sequenceNumber": 331
+        }
+    ],
+    "awayTeam": {
+        "id": 24,
+        "commonName": {
+            "default": "Ducks"
+        },
+        "placeName": {
+            "default": "Anaheim"
+        },
+        "placeNameWithPreposition": {
+            "default": "Anaheim",
+            "fr": "d'Anaheim"
+        },
+        "abbrev": "ANA",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/ANA_dark.svg",
+        "awaySplitSquad": false,
+        "score": 4
+    },
+    "homeTeam": {
+        "id": 8,
+        "commonName": {
+            "default": "Canadiens"
+        },
+        "placeName": {
+            "default": "Montréal"
+        },
+        "placeNameWithPreposition": {
+            "default": "Montréal",
+            "fr": "de Montréal"
+        },
+        "abbrev": "MTL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+        "homeSplitSquad": false,
+        "score": 3
+    },
+    "periodDescriptor": {
+        "number": 4,
+        "periodType": "OT",
+        "maxRegulationPeriods": 3
+    },
+    "gameOutcome": {
+        "lastPeriodType": "OT"
+    },
+    "winningGoalie": {
+        "playerId": 8478024,
+        "firstInitial": {
+            "default": "V."
+        },
+        "lastName": {
+            "default": "Husso"
+        }
+    },
+    "winningGoalScorer": {
+        "playerId": 8484762,
+        "firstInitial": {
+            "default": "B."
+        },
+        "lastName": {
+            "default": "Sennecke"
+        }
+    },
+    "threeMinRecap": "/video/ana-at-mtl-recap-6409545640112",
+    "condensedGame": "/video/ana-at-mtl-condensed-game-6409546538112",
+    "condensedGameFr": "/fr/video/match-condense-ducks-canadiens-10-12-2026-6409546893112",
+    "gameCenterLink": "/gamecenter/ana-vs-mtl/2026/12/10/2026020500"
+}

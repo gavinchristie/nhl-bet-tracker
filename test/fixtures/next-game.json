@@ -1,0 +1,92 @@
+{
+    "id": 2026020515,
+    "season": 20262027,
+    "gameType": 2,
+    "gameDate": "2026-12-12",
+    "venue": {
+        "default": "Nationwide Arena"
+    },
+    "neutralSite": false,
+    "startTimeUTC": "2026-12-12T18:00:00Z",
+    "easternUTCOffset": "-05:00",
+    "venueUTCOffset": "-05:00",
+    "venueTimezone": "US/Eastern",
+    "gameState": "FUT",
+    "gameScheduleState": "OK",
+    "tvBroadcasts": [
+        {
+            "id": 131,
+            "market": "A",
+            "countryCode": "CA",
+            "network": "TSN2",
+            "sequenceNumber": 112
+        },
+        {
+            "id": 33,
+            "market": "A",
+            "countryCode": "CA",
+            "network": "RDS",
+            "sequenceNumber": 145
+        },
+        {
+            "id": 755,
+            "market": "H",
+            "countryCode": "US",
+            "network": "CBJHN",
+            "sequenceNumber": 229
+        },
+        {
+            "id": 647,
+            "market": "H",
+            "countryCode": "US",
+            "network": "CBJNHL",
+            "sequenceNumber": 435
+        }
+    ],
+    "awayTeam": {
+        "id": 8,
+        "commonName": {
+            "default": "Canadiens"
+        },
+        "placeName": {
+            "default": "Montréal"
+        },
+        "placeNameWithPreposition": {
+            "default": "Montréal",
+            "fr": "de Montréal"
+        },
+        "abbrev": "MTL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+        "awaySplitSquad": false,
+        "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/MTL/20262027/MTL-radio.m3u8"
+    },
+    "homeTeam": {
+        "id": 29,
+        "commonName": {
+            "default": "Blue Jackets"
+        },
+        "placeName": {
+            "default": "Columbus"
+        },
+        "placeNameWithPreposition": {
+            "default": "Columbus",
+            "fr": "de Columbus"
+        },
+        "abbrev": "CBJ",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/CBJ_dark.svg",
+        "homeSplitSquad": false,
+        "radioLink": "https://d2igy0yla8zi0u.cloudfront.net/CBJ/20262027/CBJ-radio.m3u8",
+        "hotelLink": "https://www.sonesta.com/sonesta-hotels-resorts/oh/columbus/sonesta-columbus-downtown?isGroupCode=false&promoCode=CBJPROMO",
+        "hotelDesc": "Stay at Sonesta Columbus Downtown"
+    },
+    "periodDescriptor": {
+        "number": 1,
+        "periodType": "REG",
+        "maxRegulationPeriods": 3
+    },
+    "ticketsLink": "https://www.ticketmaster.com/event/050064EDD472C976?brand=bluejackets&artistid=805927&wt.mc_id=NHL_TEAM_CBJ_SCHEDULE_GM16&utm_source=web_schedule_club&utm_medium=NHL.com&utm_campaign=single_game_tickets&utm_content=SCHEDULE_GM16",
+    "ticketsLinkFr": "https://www.ticketmaster.com/event/050064EDD472C976?brand=bluejackets&artistid=805927&wt.mc_id=NHL_TEAM_CBJ_SCHEDULE_GM16&utm_source=web_schedule_club&utm_medium=NHL.com&utm_campaign=single_game_tickets&utm_content=SCHEDULE_GM16",
+    "gameCenterLink": "/gamecenter/mtl-vs-cbj/2026/12/12/2026020515"
+}
