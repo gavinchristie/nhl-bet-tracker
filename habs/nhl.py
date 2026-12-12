@@ -46,6 +46,56 @@ def next_game(team="MTL"):
   upcoming = get_future_games(team)  
   return min(upcoming, key=lambda g: g["startTimeUTC"], default=None)
 
+
+def get_common_name(game, team):
+  if game["awayTeam"]["abbrev"] == team:
+    return print_common_name(game["awayTeam"])
+  else:
+    return print_common_name(game["homeTeam"])
+
+
+def determine_result(awayTeam, homeTeam):
+  winner = awayTeam["abbrev"] if awayTeam["score"] > homeTeam["score"] else homeTeam["abbrev"]
+
+  return "W" if winner == config.TEAM else "L"
+
+
+def determine_if_team(team):
+  return True if team["abbrev"] == config.TEAM else False
+
+
+def compare_team_names(a, b):
+  return unicodedata.normalize("NFKD", a).encode("ascii", "ignore").decode().lower() == unicodedata.normalize("NFKD", b).encode("ascii", "ignore").decode().lower()
+
+
+def profit(stake, odds, result):
+  return stake * (odds - 1) if result == 'W' else -stake
+
+
+def get_goals(game_id):
+  r = requests.get(f"{BASE}/gamecenter/{game_id}/landing", timeout=10)
+  r.raise_for_status()
+  d = r.json()
+  goals = []
+  for period in d.get("summary", {}).get("scoring", []):
+    for goal in period.get("goals", []):
+      goals.append(goal)
+
+  return goals
+
+
+def print_next_game(game):
+  awayTeam = print_team(game["awayTeam"])
+  homeTeam = print_team(game["homeTeam"])
+  time = print_time(game["startTimeUTC"], config.TIMEZONE)
+
+  return f"{awayTeam} @ {homeTeam}, {time}"
+
+
+def print_common_name(team):
+  return f"{team["placeName"]["default"]} {team["commonName"]["default"]}"
+
+
 def print_prev_game_wo_goals(game):
   awayTeam = print_team(game["awayTeam"])
   homeTeam = print_team(game["homeTeam"])
@@ -83,37 +133,6 @@ def print_assists(a):
   return f"{a["firstName"]["default"]} {a["lastName"]["default"]} ({a["assistsToDate"]})"
 
 
-def get_goals(game_id):
-  r = requests.get(f"{BASE}/gamecenter/{game_id}/landing", timeout=10)
-  r.raise_for_status()
-  d = r.json()
-  goals = []
-  for period in d.get("summary", {}).get("scoring", []):
-    for goal in period.get("goals", []):
-      goals.append(goal)
-
-  return goals
-
-
-def print_next_game(game):
-  awayTeam = print_team(game["awayTeam"])
-  homeTeam = print_team(game["homeTeam"])
-  time = print_time(game["startTimeUTC"], config.TIMEZONE)
-
-  return f"{awayTeam} @ {homeTeam}, {time}"
-
-
-def get_common_name(game, team):
-  if game["awayTeam"]["abbrev"] == team:
-    return print_common_name(game["awayTeam"])
-  else:
-    return print_common_name(game["homeTeam"])
-    
-
-def print_common_name(team):
-  return f"{team["placeName"]["default"]} {team["commonName"]["default"]}"
-
-
 def print_team(team):
   if (team["commonName"]["default"] == "Canadiens"):
     return f"{team["commonName"]["default"]} {team["placeNameWithPreposition"]["fr"]}"
@@ -126,21 +145,3 @@ def print_time(utc, place):
   local = dt.astimezone(ZoneInfo(place))
 
   return local.strftime("%Y-%m-%d %H:%M")
-
-
-def determine_result(awayTeam, homeTeam):
-  winner = awayTeam["abbrev"] if awayTeam["score"] > homeTeam["score"] else homeTeam["abbrev"]
-
-  return "W" if winner == config.TEAM else "L"
-
-
-def determine_if_team(team):
-  return True if team["abbrev"] == config.TEAM else False
-
-
-def compare_team_names(a, b):
-  return unicodedata.normalize("NFKD", a).encode("ascii", "ignore").decode().lower() == unicodedata.normalize("NFKD", b).encode("ascii", "ignore").decode().lower()
-
-
-def profit(stake, odds, result):
-  return stake * (odds - 1) if result == 'W' else -stake
