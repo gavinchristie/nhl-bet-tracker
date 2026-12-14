@@ -1,5 +1,5 @@
 .venv/
 data/
 .env
-habs/__pycache__/
+*/__pycache__/
 logs/

@@ -86,7 +86,7 @@ def main():
       storage.save_rows(stored_games)
       notify.notify_discord(f"nhl.print_prev_game(game_data)\n\nProfit: {nhl.profit(1, stored_games[game_id]["home_odds"] if nhl.determine_if_team(game_data["homeTeam"]) else stored_games[game_id]["away_odds"])}")
     else:
-      notify.notify_discord(f"Couldn't find game data for {game_id}: {nhl.print_prev_game_wo_goals(next_game)}")
+      notify.notify_discord(f"Couldn't find game data for {game_id}: {nhl.print_next_game(next_game)}")
 
   return
 
