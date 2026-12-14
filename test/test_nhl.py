@@ -1,7 +1,7 @@
 from unittest.mock import Mock
 
 from requests import RequestException
-from habs import config, nhl
+from habs import config, fetcher, nhl
 import json
 import pytest
 
@@ -57,7 +57,7 @@ def fake_request_response(data, status=200):
 
 def test_get_next_game(monkeypatch, load_fixture):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(nhl.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
   correct_data = load_fixture("next-game.json")
 
   result = nhl.next_game(config.TEAM)
@@ -66,7 +66,7 @@ def test_get_next_game(monkeypatch, load_fixture):
 
 def test_get_last_game(monkeypatch, load_fixture):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(nhl.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
   correct_data = load_fixture("last-game.json")
 
   result = nhl.last_game(config.TEAM)
@@ -75,7 +75,7 @@ def test_get_last_game(monkeypatch, load_fixture):
 
 def test_get_future_games(monkeypatch, load_fixture):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(nhl.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
   correct_data = load_fixture("future-games.json")
 
   result = nhl.get_future_games(config.TEAM)
@@ -84,7 +84,7 @@ def test_get_future_games(monkeypatch, load_fixture):
 
 def test_get_past_games(monkeypatch, load_fixture):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(nhl.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
   correct_data = load_fixture("past-games.json")
 
   result = nhl.get_past_games(config.TEAM)
@@ -93,23 +93,9 @@ def test_get_past_games(monkeypatch, load_fixture):
 
 def test_get_regular_season_games(monkeypatch, load_fixture):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(nhl.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
   correct_data = load_fixture("all-reg-season-games.json")
 
   result = nhl.get_reg_schedule(config.TEAM)
 
   assert(result == correct_data)
-
-def test_fetching_when_always_rate_limited(monkeypatch):
-  monkeypatch.setattr(nhl.requests, "get", lambda *a, **k: fake_request_response(status=429))
-  monkeypatch.setattr(nhl.time, "sleep", lambda s: None)
-
-  with pytest.raises(RequestException):
-    nhl.get_json("the_url.com")
-
-def test_reg_schedule_when_not_retryable_response(monkeypatch):
-  monkeypatch.setattr(nhl.requests, "get", lambda *a, **k: fake_request_response(status=404))
-  monkeypatch.setattr(nhl.time, "sleep", lambda s: None)
-
-  with pytest.raises(RequestException):
-    nhl.get_json("the_url.com")

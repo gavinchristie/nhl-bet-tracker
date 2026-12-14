@@ -1,8 +1,7 @@
 import unicodedata
-import time
 
 from . import config
-import requests
+from . import fetcher
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -10,33 +9,15 @@ import logging
 logger = logging.getLogger(__name__)
 
 BASE = "https://api-web.nhle.com/v1"
-RETRY_STATUSES = {429, 500, 502, 503, 504}
-
-def get_json(url, retries=3, **kwargs):
-  for attempt in range(retries):
-    wait = 30 * (attempt + 1)
-    try:
-      r = requests.get(url, timeout=10, **kwargs)
-    except:
-      logger.warning("request to %s failed, attempt %d", url, attempt + 1)
-    else:
-      if r.status_code not in RETRY_STATUSES:
-        r.raise_for_status() # if it doesn't make sense to retry, immediately raise status
-        return r.json()
-      wait = int(r.headers.get("Retry-After", wait))
-      logger.warning("%s from %s, attempt %d", r.status_code, url, attempt + 1)
-      if attempt < retries - 1:
-        time.sleep(wait)
-  raise requests.RequestException(f"gave up after {retries} tries: {url}")
 
 
 def get_game_state(game_id):
-  return get_json(f"{BASE}/gamecenter/{game_id}/landing")
+  return fetcher.get_json(f"{BASE}/gamecenter/{game_id}/landing")
 
 
 def get_reg_schedule(team="MTL"):
   team.upper()
-  r = get_json(f"{BASE}/club-schedule-season/{team}/now")
+  r = fetcher.get_json(f"{BASE}/club-schedule-season/{team}/now")
 
   return [g for g in r["games"] if g["gameType"] == 2]
 
@@ -91,7 +72,7 @@ def profit(stake, odds, result):
 
 
 def get_goals(game_id):
-  d = get_json(f"{BASE}/gamecenter/{game_id}/landing")
+  d = fetcher.get_json(f"{BASE}/gamecenter/{game_id}/landing")
   goals = []
   for period in d.get("summary", {}).get("scoring", []):
     for goal in period.get("goals", []):

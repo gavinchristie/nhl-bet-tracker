@@ -1,4 +1,5 @@
 from . import config
+from . import fetcher
 from . import nhl
 import requests
 
@@ -11,19 +12,15 @@ ODDS_FORMAT = "decimal" # don't want no American shit
 
 def fetch_todays_odds():
   url = f"{BASE_URL}/{SPORT}/{ENDPOINT}"
-  r = requests.get(
-    url,
-    params={
+  params = {
       "apiKey": config.ODDS_API_KEY,
       "region": config.REGION,
       "bookmakers": config.BOOKMAKERS,
       "oddsFormat": ODDS_FORMAT,
       "markets": MARKETS,
-    },
-    timeout=10
-  )
-  r.raise_for_status()
-  return r.json()
+    }
+
+  return fetcher.get_json(url, kwargs=params)
 
 
 def get_odds(team="Montreal Canadiens"):
