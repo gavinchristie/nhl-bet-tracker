@@ -20,7 +20,7 @@ def fetch_todays_odds():
       "markets": MARKETS,
     }
 
-  return fetcher.get_json(url, kwargs=params)
+  return fetcher.get_json(url, params=params)
 
 
 def get_odds(team="Montreal Canadiens"):
