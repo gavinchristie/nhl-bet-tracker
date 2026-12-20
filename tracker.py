@@ -28,7 +28,7 @@ def main():
   if next_game["gameDate"] == date.today().isoformat():
     notify.notify_discord(f"HABS GAME TONIGHT!!!\n\n{nhl.print_next_game(next_game)}")
 
-    game_id = next_game["id"]
+    game_id = str(next_game["id"])
 
     # wait until 1 hour before game start
     dt = datetime.fromisoformat(next_game["startTimeUTC"].replace("Z", "+00:00"))
@@ -86,7 +86,7 @@ def main():
       storage.save_rows(stored_games)
       notify.notify_discord(f"nhl.print_prev_game(game_data)\n\nProfit: {nhl.profit(1, stored_games[game_id]["home_odds"] if nhl.determine_if_team(game_data["homeTeam"]) else stored_games[game_id]["away_odds"])}")
     else:
-      notify.notify_discord(f"Couldn't find game data for {game_id}: {nhl.print_next_game(next_game)}")
+      notify.notify_discord(f"Couldn't pull game data from {str(storage.get_path())} for {game_id}: {nhl.print_next_game(next_game)}")
 
   return
 

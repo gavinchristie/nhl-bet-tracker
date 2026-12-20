@@ -28,3 +28,7 @@ def save_rows(rows):
     w = csv.DictWriter(f, fieldnames=FIELDS)
     w.writeheader()
     w.writerows(ordered)
+
+
+def get_path():
+  return _path
