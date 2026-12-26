@@ -135,34 +135,6 @@
                         "shotType": "poke",
                         "goalModifier": "none",
                         "assists": [
-                            {
-                                "playerId": 8481550,
-                                "firstName": {
-                                    "default": "Adam"
-                                },
-                                "lastName": {
-                                    "default": "Beckman"
-                                },
-                                "name": {
-                                    "default": "A. Beckman"
-                                },
-                                "assistsToDate": 1,
-                                "sweaterNumber": 34
-                            },
-                            {
-                                "playerId": 8484258,
-                                "firstName": {
-                                    "default": "Sam"
-                                },
-                                "lastName": {
-                                    "default": "Malinski"
-                                },
-                                "name": {
-                                    "default": "S. Malinski"
-                                },
-                                "assistsToDate": 10,
-                                "sweaterNumber": 70
-                            }
                         ],
                         "pptReplayUrl": "https://wsr.nhle.com/sprites/20262027/2026020397/ev226.json",
                         "homeTeamDefendingSide": "right",

@@ -1,0 +1,121 @@
+{
+    "id": 2026020397,
+    "season": 20262027,
+    "gameType": 2,
+    "gameDate": "2026-11-25",
+    "venue": {
+        "default": "Ball Arena"
+    },
+    "neutralSite": false,
+    "startTimeUTC": "2026-11-26T02:30:00Z",
+    "easternUTCOffset": "-05:00",
+    "venueUTCOffset": "-07:00",
+    "venueTimezone": "America/Denver",
+    "gameState": "OFF",
+    "gameScheduleState": "OK",
+    "tvBroadcasts": [
+        {
+            "id": 131,
+            "market": "A",
+            "countryCode": "CA",
+            "network": "TSN2",
+            "sequenceNumber": 112
+        },
+        {
+            "id": 33,
+            "market": "A",
+            "countryCode": "CA",
+            "network": "RDS",
+            "sequenceNumber": 145
+        },
+        {
+            "id": 2,
+            "market": "H",
+            "countryCode": "US",
+            "network": "ALT",
+            "sequenceNumber": 398
+        },
+        {
+            "id": 336,
+            "market": "H",
+            "countryCode": "US",
+            "network": "KTVD",
+            "sequenceNumber": 623
+        }
+    ],
+    "awayTeam": {
+        "id": 8,
+        "commonName": {
+            "default": "Canadiens"
+        },
+        "placeName": {
+            "default": "Montréal"
+        },
+        "placeNameWithPreposition": {
+            "default": "Montréal",
+            "fr": "de Montréal"
+        },
+        "abbrev": "MTL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/MTL_dark.svg",
+        "awaySplitSquad": false,
+        "airlineLink": "",
+        "airlineDesc": "",
+        "hotelLink": "",
+        "hotelDesc": "",
+        "score": 0
+    },
+    "homeTeam": {
+        "id": 21,
+        "commonName": {
+            "default": "Avalanche"
+        },
+        "placeName": {
+            "default": "Colorado"
+        },
+        "placeNameWithPreposition": {
+            "default": "Colorado",
+            "fr": "du Colorado"
+        },
+        "abbrev": "COL",
+        "logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg",
+        "darkLogo": "https://assets.nhle.com/logos/nhl/svg/COL_dark.svg",
+        "homeSplitSquad": false,
+        "airlineLink": "",
+        "airlineDesc": "",
+        "hotelLink": "",
+        "hotelDesc": "",
+        "score": 6
+    },
+    "periodDescriptor": {
+        "number": 3,
+        "periodType": "REG",
+        "maxRegulationPeriods": 3
+    },
+    "gameOutcome": {
+        "lastPeriodType": "REG"
+    },
+    "winningGoalie": {
+        "playerId": 8478406,
+        "firstInitial": {
+            "default": "M."
+        },
+        "lastName": {
+            "default": "Blackwood"
+        }
+    },
+    "winningGoalScorer": {
+        "playerId": 8481186,
+        "firstInitial": {
+            "default": "L."
+        },
+        "lastName": {
+            "default": "O'Connor"
+        }
+    },
+    "threeMinRecap": "/video/mtl-at-col-recap-6408908896112",
+    "threeMinRecapFr": "/fr/video/mtl-vs-col-25-11-2026-resume-6408907508112",
+    "condensedGame": "/video/mtl-at-col-condensed-game-6408907224112",
+    "condensedGameFr": "/fr/video/match-condense-canadiens-avalanche-25-11-2026-6408908124112",
+    "gameCenterLink": "/gamecenter/mtl-vs-col/2026/11/25/2026020397"
+}

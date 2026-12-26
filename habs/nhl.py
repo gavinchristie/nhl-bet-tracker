@@ -19,7 +19,7 @@ def get_game_state(game_id):
 
 
 def get_reg_schedule(team="MTL"):
-  team.upper()
+  team = team.upper()
   r = fetcher.get_json(f"{BASE}/club-schedule-season/{team}/now")
 
   return [g for g in r["games"] if g["gameType"] == 2]

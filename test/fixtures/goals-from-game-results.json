@@ -1,0 +1,389 @@
+[
+    {
+        "situationCode": "1551",
+        "eventId": 226,
+        "strength": "ev",
+        "playerId": 8481186,
+        "firstName": {
+            "default": "Logan"
+        },
+        "lastName": {
+            "default": "O'Connor"
+        },
+        "name": {
+            "default": "L. O'Connor"
+        },
+        "teamAbbrev": {
+            "default": "COL"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8481186.png",
+        "highlightClipSharingUrl": "https://nhl.com/video/mtl-col-o-connor-scores-goal-against-jacob-fowler-6408902658112",
+        "highlightClipSharingUrlFr": "https://nhl.com/fr/video/mtl-col-o-connor-marque-un-but-contre-jacob-fowler-6408901465112",
+        "highlightClip": 6408902658112,
+        "highlightClipFr": 6408901465112,
+        "discreteClip": 6408903226112,
+        "discreteClipFr": 6408902440112,
+        "goalsToDate": 1,
+        "awayScore": 0,
+        "homeScore": 1,
+        "leadingTeamAbbrev": {
+            "default": "COL"
+        },
+        "timeInPeriod": "09:43",
+        "shotType": "poke",
+        "goalModifier": "none",
+        "assists": [
+        ],
+        "pptReplayUrl": "https://wsr.nhle.com/sprites/20262027/2026020397/ev226.json",
+        "homeTeamDefendingSide": "right",
+        "isHome": true
+    },
+    {
+        "situationCode": "1551",
+        "eventId": 541,
+        "strength": "ev",
+        "playerId": 8477476,
+        "firstName": {
+            "default": "Artturi"
+        },
+        "lastName": {
+            "default": "Lehkonen"
+        },
+        "name": {
+            "default": "A. Lehkonen"
+        },
+        "teamAbbrev": {
+            "default": "COL"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8477476.png",
+        "highlightClipSharingUrl": "https://nhl.com/video/mtl-col-lehkonen-scores-goal-against-jacob-fowler-6408903978112",
+        "highlightClipSharingUrlFr": "https://nhl.com/fr/video/mtl-col-lehkonen-marque-un-but-contre-jacob-fowler-6408906017112",
+        "highlightClip": 6408903978112,
+        "highlightClipFr": 6408906017112,
+        "discreteClip": 6408905148112,
+        "discreteClipFr": 6408904456112,
+        "goalsToDate": 16,
+        "awayScore": 0,
+        "homeScore": 2,
+        "leadingTeamAbbrev": {
+            "default": "COL"
+        },
+        "timeInPeriod": "00:30",
+        "shotType": "wrist",
+        "goalModifier": "none",
+        "assists": [
+            {
+                "playerId": 8480069,
+                "firstName": {
+                    "default": "Cale"
+                },
+                "lastName": {
+                    "default": "Makar"
+                },
+                "name": {
+                    "default": "C. Makar"
+                },
+                "assistsToDate": 19,
+                "sweaterNumber": 8
+            },
+            {
+                "playerId": 8480039,
+                "firstName": {
+                    "default": "Martin"
+                },
+                "lastName": {
+                    "default": "Necas",
+                    "cs": "Nečas",
+                    "sk": "Nečas"
+                },
+                "name": {
+                    "default": "M. Necas",
+                    "cs": "M. Nečas",
+                    "sk": "M. Nečas"
+                },
+                "assistsToDate": 17,
+                "sweaterNumber": 88
+            }
+        ],
+        "pptReplayUrl": "https://wsr.nhle.com/sprites/20262027/2026020397/ev541.json",
+        "homeTeamDefendingSide": "left",
+        "isHome": true
+    },
+    {
+        "situationCode": "1451",
+        "eventId": 781,
+        "strength": "pp",
+        "playerId": 8478038,
+        "firstName": {
+            "default": "Devon"
+        },
+        "lastName": {
+            "default": "Toews"
+        },
+        "name": {
+            "default": "D. Toews"
+        },
+        "teamAbbrev": {
+            "default": "COL"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8478038.png",
+        "highlightClipSharingUrl": "https://nhl.com/video/mtl-col-toews-scores-ppg-against-jacob-fowler-6408906741112",
+        "highlightClipSharingUrlFr": "https://nhl.com/fr/video/mtl-col-toews-marque-un-but-en-a-n-contre-jacob-fowler-6408905773112",
+        "highlightClip": 6408906741112,
+        "highlightClipFr": 6408905773112,
+        "discreteClip": 6408906444112,
+        "discreteClipFr": 6408905970112,
+        "goalsToDate": 8,
+        "awayScore": 0,
+        "homeScore": 3,
+        "leadingTeamAbbrev": {
+            "default": "COL"
+        },
+        "timeInPeriod": "18:21",
+        "shotType": "wrist",
+        "goalModifier": "none",
+        "assists": [
+            {
+                "playerId": 8486171,
+                "firstName": {
+                    "default": "T.J."
+                },
+                "lastName": {
+                    "default": "Hughes"
+                },
+                "name": {
+                    "default": "T. Hughes"
+                },
+                "assistsToDate": 10,
+                "sweaterNumber": 13
+            },
+            {
+                "playerId": 8475754,
+                "firstName": {
+                    "default": "Brock"
+                },
+                "lastName": {
+                    "default": "Nelson"
+                },
+                "name": {
+                    "default": "B. Nelson"
+                },
+                "assistsToDate": 9,
+                "sweaterNumber": 11
+            }
+        ],
+        "pptReplayUrl": "https://wsr.nhle.com/sprites/20262027/2026020397/ev781.json",
+        "homeTeamDefendingSide": "left",
+        "isHome": true
+    },
+    {
+        "situationCode": "1551",
+        "eventId": 802,
+        "strength": "ev",
+        "playerId": 8478038,
+        "firstName": {
+            "default": "Devon"
+        },
+        "lastName": {
+            "default": "Toews"
+        },
+        "name": {
+            "default": "D. Toews"
+        },
+        "teamAbbrev": {
+            "default": "COL"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8478038.png",
+        "highlightClipSharingUrl": "https://nhl.com/video/devon-toews-with-a-goal-vs-montreal-canadiens-6408907434112",
+        "highlightClipSharingUrlFr": "https://nhl.com/fr/video/mtl-col-toews-marque-un-but-contre-jacob-fowler-6408906454112",
+        "highlightClip": 6408907434112,
+        "highlightClipFr": 6408906454112,
+        "discreteClip": 6408907334112,
+        "discreteClipFr": 6408907433112,
+        "goalsToDate": 9,
+        "goalInGame": 2,
+        "awayScore": 0,
+        "homeScore": 4,
+        "leadingTeamAbbrev": {
+            "default": "COL"
+        },
+        "timeInPeriod": "19:54",
+        "shotType": "wrist",
+        "goalModifier": "none",
+        "assists": [
+            {
+                "playerId": 8480069,
+                "firstName": {
+                    "default": "Cale"
+                },
+                "lastName": {
+                    "default": "Makar"
+                },
+                "name": {
+                    "default": "C. Makar"
+                },
+                "assistsToDate": 20,
+                "sweaterNumber": 8
+            },
+            {
+                "playerId": 8486171,
+                "firstName": {
+                    "default": "T.J."
+                },
+                "lastName": {
+                    "default": "Hughes"
+                },
+                "name": {
+                    "default": "T. Hughes"
+                },
+                "assistsToDate": 11,
+                "sweaterNumber": 13
+            }
+        ],
+        "pptReplayUrl": "https://wsr.nhle.com/sprites/20262027/2026020397/ev802.json",
+        "homeTeamDefendingSide": "left",
+        "isHome": true
+    },
+    {
+        "situationCode": "1551",
+        "eventId": 841,
+        "strength": "ev",
+        "playerId": 8480039,
+        "firstName": {
+            "default": "Martin"
+        },
+        "lastName": {
+            "default": "Necas",
+            "cs": "Nečas",
+            "sk": "Nečas"
+        },
+        "name": {
+            "default": "M. Necas",
+            "cs": "M. Nečas",
+            "sk": "M. Nečas"
+        },
+        "teamAbbrev": {
+            "default": "COL"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8480039.png",
+        "highlightClipSharingUrl": "https://nhl.com/video/mtl-col-necas-scores-goal-against-jacob-fowler-6408906196112",
+        "highlightClipSharingUrlFr": "https://nhl.com/fr/video/mtl-col-necas-marque-un-but-contre-jacob-fowler-6408907077112",
+        "highlightClip": 6408906196112,
+        "highlightClipFr": 6408907077112,
+        "discreteClip": 6408907179112,
+        "discreteClipFr": 6408908542112,
+        "goalsToDate": 11,
+        "awayScore": 0,
+        "homeScore": 5,
+        "leadingTeamAbbrev": {
+            "default": "COL"
+        },
+        "timeInPeriod": "02:09",
+        "shotType": "snap",
+        "goalModifier": "none",
+        "assists": [
+            {
+                "playerId": 8477476,
+                "firstName": {
+                    "default": "Artturi"
+                },
+                "lastName": {
+                    "default": "Lehkonen"
+                },
+                "name": {
+                    "default": "A. Lehkonen"
+                },
+                "assistsToDate": 7,
+                "sweaterNumber": 62
+            },
+            {
+                "playerId": 8475754,
+                "firstName": {
+                    "default": "Brock"
+                },
+                "lastName": {
+                    "default": "Nelson"
+                },
+                "name": {
+                    "default": "B. Nelson"
+                },
+                "assistsToDate": 10,
+                "sweaterNumber": 11
+            }
+        ],
+        "pptReplayUrl": "https://wsr.nhle.com/sprites/20262027/2026020397/ev841.json",
+        "homeTeamDefendingSide": "right",
+        "isHome": true
+    },
+    {
+        "situationCode": "1451",
+        "eventId": 1092,
+        "strength": "pp",
+        "playerId": 8476455,
+        "firstName": {
+            "default": "Gabriel"
+        },
+        "lastName": {
+            "default": "Landeskog"
+        },
+        "name": {
+            "default": "G. Landeskog"
+        },
+        "teamAbbrev": {
+            "default": "COL"
+        },
+        "headshot": "https://assets.nhle.com/mugs/nhl/20262027/COL/8476455.png",
+        "highlightClipSharingUrl": "https://nhl.com/video/mtl-col-landeskog-scores-ppg-against-jacob-fowler-6408906705112",
+        "highlightClipSharingUrlFr": "https://nhl.com/fr/video/mtl-col-landeskog-marque-un-but-en-a-n-contre-jacob-fowler-6408909080112",
+        "highlightClip": 6408906705112,
+        "highlightClipFr": 6408909080112,
+        "discreteClip": 6408908879112,
+        "discreteClipFr": 6408907977112,
+        "goalsToDate": 9,
+        "awayScore": 0,
+        "homeScore": 6,
+        "leadingTeamAbbrev": {
+            "default": "COL"
+        },
+        "timeInPeriod": "18:06",
+        "shotType": "snap",
+        "goalModifier": "none",
+        "assists": [
+            {
+                "playerId": 8480039,
+                "firstName": {
+                    "default": "Martin"
+                },
+                "lastName": {
+                    "default": "Necas",
+                    "cs": "Nečas",
+                    "sk": "Nečas"
+                },
+                "name": {
+                    "default": "M. Necas",
+                    "cs": "M. Nečas",
+                    "sk": "M. Nečas"
+                },
+                "assistsToDate": 18,
+                "sweaterNumber": 88
+            },
+            {
+                "playerId": 8480069,
+                "firstName": {
+                    "default": "Cale"
+                },
+                "lastName": {
+                    "default": "Makar"
+                },
+                "name": {
+                    "default": "C. Makar"
+                },
+                "assistsToDate": 21,
+                "sweaterNumber": 8
+            }
+        ],
+        "pptReplayUrl": "https://wsr.nhle.com/sprites/20262027/2026020397/ev1092.json",
+        "homeTeamDefendingSide": "right",
+        "isHome": true
+    }
+]
