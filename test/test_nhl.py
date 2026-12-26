@@ -1,9 +1,7 @@
-from unittest.mock import Mock
-
-from requests import RequestException
-from habs import config, fetcher, nhl
-import json
 import pytest
+
+from habs import config, fetcher, nhl
+
 
 def test_profit():
   assert nhl.profit(1, 1.75, "W") == pytest.approx(0.75)
@@ -49,51 +47,51 @@ def test_get_common_name_away(load_fixture):
   og = load_fixture("one-game-finished-loss.json")
   assert(nhl.get_common_name(og, "CAR") == "Carolina Hurricanes")
 
-def fake_request_response(data, status=200):
+""" def fake_request_response(data, status=200):
   m = Mock()
   m.status_code = status
   m.json.return_value = data
-  return m
+  return m """
 
-def test_get_next_game(monkeypatch, load_fixture):
+def test_get_next_game(monkeypatch, load_fixture, fake_response):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_response(data))
   correct_data = load_fixture("next-game.json")
 
   result = nhl.next_game(config.TEAM)
 
   assert(result == correct_data)
 
-def test_get_last_game(monkeypatch, load_fixture):
+def test_get_last_game(monkeypatch, load_fixture, fake_response):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_response(data))
   correct_data = load_fixture("last-game.json")
 
   result = nhl.last_game(config.TEAM)
 
   assert(result == correct_data)
 
-def test_get_future_games(monkeypatch, load_fixture):
+def test_get_future_games(monkeypatch, load_fixture, fake_response):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_response(data))
   correct_data = load_fixture("future-games.json")
 
   result = nhl.get_future_games(config.TEAM)
 
   assert(result == correct_data)
 
-def test_get_past_games(monkeypatch, load_fixture):
+def test_get_past_games(monkeypatch, load_fixture, fake_response):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_response(data))
   correct_data = load_fixture("past-games.json")
 
   result = nhl.get_past_games(config.TEAM)
 
   assert(result == correct_data)
 
-def test_get_regular_season_games(monkeypatch, load_fixture):
+def test_get_regular_season_games(monkeypatch, load_fixture, fake_response):
   data = load_fixture("club-schedule-season.json")
-  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_request_response(data))
+  monkeypatch.setattr(fetcher.requests, "get", lambda *a, **k: fake_response(data))
   correct_data = load_fixture("all-reg-season-games.json")
 
   result = nhl.get_reg_schedule(config.TEAM)

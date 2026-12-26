@@ -1,14 +1,17 @@
+import logging
 import unicodedata
-
-from . import config
-from . import fetcher
-from datetime import datetime
+from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-import logging
+from . import config, fetcher
+
 logger = logging.getLogger(__name__)
 
 BASE = "https://api-web.nhle.com/v1"
+
+
+class GameFetchError(Exception):
+  pass
 
 
 def get_game_state(game_id):
@@ -36,14 +39,17 @@ def get_future_games(team="MTL"):
               if g["gameState"] in ("FUT", "PRE")]
 
 
-def last_game(team="MTR"):
+def last_game(team="MTL"):
   prev = get_past_games(team)
   return max(prev, key=lambda g: g["startTimeUTC"], default=None)
 
 
 def next_game(team="MTL"):
-  upcoming = get_future_games(team)  
-  return min(upcoming, key=lambda g: g["startTimeUTC"], default=None)
+  upcoming = get_future_games(team)
+  if not upcoming:
+    raise GameFetchError(f"no upcoming games for {team}")
+
+  return min(upcoming, key=lambda g: g["startTimeUTC"])
 
 
 def get_common_name(game, team):
@@ -60,7 +66,11 @@ def determine_result(awayTeam, homeTeam):
 
 
 def determine_if_team(team):
-  return True if team["abbrev"] == config.TEAM else False
+  return team["abbrev"] == config.TEAM
+
+
+def determine_if_game_today(next_game):
+  return next_game["gameDate"] == date.today().isoformat()
 
 
 def compare_team_names(a, b):
@@ -75,8 +85,7 @@ def get_goals(game_id):
   d = fetcher.get_json(f"{BASE}/gamecenter/{game_id}/landing")
   goals = []
   for period in d.get("summary", {}).get("scoring", []):
-    for goal in period.get("goals", []):
-      goals.append(goal)
+    goals.extend(period.get("goals", []))
 
   return goals
 
@@ -138,7 +147,7 @@ def print_team(team):
 
 
 def print_time(utc, place):
-  dt = datetime.fromisoformat(utc.replace("Z", "+00:00"))
+  dt = datetime.fromisoformat(utc)
   local = dt.astimezone(ZoneInfo(place))
 
   return local.strftime("%Y-%m-%d %H:%M")

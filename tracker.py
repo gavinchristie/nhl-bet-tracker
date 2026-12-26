@@ -1,16 +1,7 @@
-from habs import config
-from habs import log
-from habs import nhl
-from habs import notify
-from habs import storage
-from habs import odds
-
-import time
-from datetime import date
-from datetime import datetime
-from zoneinfo import ZoneInfo
-
 import logging
+
+from habs import config, helpers, log, nhl, notify, odds, storage
+
 logger = logging.getLogger(__name__)
 
 # 2026020379,2026-11-30T21:30:00Z,MTL,UTA,1.77,2.12,,,
@@ -25,70 +16,28 @@ def main():
   team_name = nhl.get_common_name(next_game, config.TEAM)
 
   # check if the next game is today
-  if next_game["gameDate"] == date.today().isoformat():
+  if nhl.determine_if_game_today(next_game):
     notify.notify_discord(f"HABS GAME TONIGHT!!!\n\n{nhl.print_next_game(next_game)}")
 
     game_id = str(next_game["id"])
 
-    # wait until 1 hour before game start
-    dt = datetime.fromisoformat(next_game["startTimeUTC"].replace("Z", "+00:00"))
-    local = dt.astimezone(ZoneInfo(config.TIMEZONE)).timestamp()
-    wait = local - (60 * 15) - time.time() # Check 15 minutes before game start
-
-    if wait > 0:
-      time.sleep(wait)
+    helpers.sleep_till_game_start(next_game)
 
     # get and store the odds before the game
     game_odds = odds.get_odds(team_name)
 
-    stored_games = storage.load_rows()
-    stored_games[str(next_game["id"])] = {
-      "game_id": str(next_game["id"]),
-      "date": str(next_game["startTimeUTC"]),
-      "away": next_game["awayTeam"]["abbrev"],
-      "home": next_game["homeTeam"]["abbrev"],
-      "away_odds": str(game_odds["away"]),
-      "home_odds": str(game_odds["home"]),
-      "away_score": "",
-      "home_score": "",
-      "result": "",
-    }
+    helpers.store_pregame_info(next_game, odds)
 
     notify.notify_discord(f"{nhl.print_team(next_game["awayTeam"])} ({game_odds["away"]}) @ {nhl.print_team(next_game["homeTeam"])} ({game_odds["home"]}) Starting Soon")
 
-    storage.save_rows(stored_games)
+    game_data = helpers.sleep_till_after_game(next_game, game_id)
+    
+    results_saved = helpers.store_post_game(game_data)
 
-    dt = datetime.fromisoformat(next_game["startTimeUTC"].replace("Z", "+00:00"))
-    end = dt.astimezone(ZoneInfo(config.TIMEZONE)).timestamp() + (5 * 3600)
-    if end - time.time() > 0:
-      time.sleep(3600 * 4)
-
-    game_done = False
-    game_data = {}
-    sleep_time = 0
-
-    # check if game is done, if not wait 1/2 hour for up to 4 hours
-    while sleep_time < (3600 * 4):
-      game_data = nhl.get_game_state(game_id)
-      if game_data["gameState"] in ("FINAL", "OFF"):
-        break
-      sleep_time += 1800
-      time.sleep(1800)
-
-    # store the final results of the game and send notify to discord
-    stored_games = storage.load_rows()
-
-    if game_id in stored_games:
-      stored_games[game_id]["away_score"] = str(game_data["awayTeam"]["score"])
-      stored_games[game_id]["home_score"] = str(game_data["homeTeam"]["score"])
-      stored_games[game_id]["result"] = nhl.determine_result(game_data["awayTeam"], game_data["homeTeam"])
-
-      storage.save_rows(stored_games)
-      notify.notify_discord(f"nhl.print_prev_game(game_data)\n\nProfit: {nhl.profit(1, stored_games[game_id]["home_odds"] if nhl.determine_if_team(game_data["homeTeam"]) else stored_games[game_id]["away_odds"])}")
+    if results_saved is None:
+      notify.notify_discord(f"Couldn't pull game data from {storage.get_path()!s} for {game_id}: {nhl.print_next_game(next_game)}")
     else:
-      notify.notify_discord(f"Couldn't pull game data from {str(storage.get_path())} for {game_id}: {nhl.print_next_game(next_game)}")
-
-  return
+      notify.notify_discord(f"{nhl.print_prev_game(game_data)}\n\nProfit: {nhl.profit(1, results_saved["home_odds"] if nhl.determine_if_team(game_data["homeTeam"]) else results_saved["away_odds"], results_saved["result"])}")
 
 
 if __name__ == "__main__":

@@ -1,13 +1,14 @@
-from . import config
-from . import fetcher
-from . import nhl
-import requests
+from . import config, fetcher, nhl
 
 BASE_URL = "https://api.the-odds-api.com/v4/sports"
 SPORT = "icehockey_nhl"
 ENDPOINT = "odds"
 MARKETS = "h2h" # Head to head odds
 ODDS_FORMAT = "decimal" # don't want no American shit
+
+
+class OddsFetchError(Exception):
+  pass
 
 
 def fetch_todays_odds():
@@ -39,4 +40,4 @@ def get_odds(team="Montreal Canadiens"):
                   stuff["away"] = o["price"]
               return stuff
 
-  return None
+  raise OddsFetchError(f"no {MARKETS} odds from {config.BOOKMAKERS} for {team}")
