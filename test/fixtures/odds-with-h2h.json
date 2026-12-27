@@ -39,7 +39,7 @@
         "away_team": "Montréal Canadiens",
         "bookmakers": [
             {
-                "key": "proline_ca_on",
+                "key": "bets",
                 "title": "PROLINE (CA - ON)",
                 "last_update": "2026-12-12T06:43:30Z",
                 "markets": [
