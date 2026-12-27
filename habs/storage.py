@@ -1,5 +1,5 @@
-from pathlib import Path
 import csv
+from pathlib import Path
 
 _path = None
 
@@ -11,7 +11,7 @@ def init_csv(team, season):
   _path.parent.mkdir(parents=True, exist_ok=True)
   if not _path.exists():
     with open(_path, "a") as f:
-      f.write("game_id,date,away,home,away_odds,home_odds,away_score,home_score,result")
+      f.write("game_id,date,away,home,away_odds,home_odds,away_score,home_score,result\n")
 
 
 def load_rows():
