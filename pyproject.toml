@@ -1,2 +1,6 @@
 [tool.coverage.run]
 omit = ["habs/log.py"]
+
+[tool.ruff]
+indent-width = 2
+line-length = 80

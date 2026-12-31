@@ -3,7 +3,18 @@ from pathlib import Path
 
 _path = None
 
-FIELDS = ["game_id", "date", "away", "home", "away_odds", "home_odds", "away_score", "home_score", "result"]
+FIELDS = [
+  "game_id",
+  "date",
+  "away",
+  "home",
+  "away_odds",
+  "home_odds",
+  "away_score",
+  "home_score",
+  "result",
+]
+
 
 def init_csv(team, season):
   global _path
@@ -11,13 +22,15 @@ def init_csv(team, season):
   _path.parent.mkdir(parents=True, exist_ok=True)
   if not _path.exists():
     with open(_path, "a") as f:
-      f.write("game_id,date,away,home,away_odds,home_odds,away_score,home_score,result\n")
+      f.write(
+        "game_id,date,away,home,away_odds,home_odds,away_score,home_score,result"
+      )
 
 
 def load_rows():
   if not _path.exists():
     return {}
-  with open(_path,newline="") as f:
+  with open(_path, newline="") as f:
     return {row["game_id"]: row for row in csv.DictReader(f)}
 
 
